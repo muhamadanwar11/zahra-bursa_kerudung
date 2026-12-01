@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F1E8"/>
+      <stop offset="100%" stop-color="#EADFD0"/>
+    </linearGradient>
+    <linearGradient id="silk1" x1="120" y1="120" x2="480" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8A7B1"/>
+      <stop offset="55%" stop-color="#C08497"/>
+      <stop offset="100%" stop-color="#9E6274"/>
+    </linearGradient>
+    <linearGradient id="silk2" x1="160" y1="180" x2="450" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6C3CA"/>
+      <stop offset="100%" stop-color="#BA7D8F"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <circle cx="300" cy="340" r="210" fill="#FFFFFF" fill-opacity="0.45"/>
+  <path d="M170 210 C220 140, 380 140, 430 210 C475 275, 465 445, 425 535 C380 580, 230 585, 175 530 C135 450, 125 275, 170 210 Z" fill="url(#silk1)"/>
+  <path d="M195 235 C245 190, 365 205, 410 265 C435 320, 405 460, 360 525 C295 545, 225 520, 195 450 C175 390, 165 270, 195 235 Z" fill="url(#silk2)" fill-opacity="0.82"/>
+  <path d="M210 260 Q300 320 390 255 M200 330 Q300 390 400 335 M205 410 Q300 470 385 420" stroke="#F8E9EC" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <rect x="48" y="610" width="504" height="62" rx="14" fill="#1B4332" fill-opacity="0.08"/>
+  <text x="300" y="648" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1B4332" letter-spacing="2">PASHMINA CERUTY</text>
+</svg>
+

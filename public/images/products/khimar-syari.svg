@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF6F0"/>
+      <stop offset="100%" stop-color="#EDE1D1"/>
+    </linearGradient>
+    <linearGradient id="khimar" x1="150" y1="130" x2="450" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B6E57"/>
+      <stop offset="100%" stop-color="#1B4332"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <circle cx="300" cy="340" r="210" fill="#FFFFFF" fill-opacity="0.5"/>
+  <path d="M300 130 C355 130, 390 170, 415 245 L465 480 C395 555, 205 555, 135 480 L185 245 C210 170, 245 130, 300 130 Z" fill="url(#khimar)"/>
+  <ellipse cx="300" cy="210" rx="52" ry="64" fill="#FAF5EE"/>
+  <path d="M235 285 Q300 355 365 285" stroke="#B7E4C7" stroke-width="3" opacity="0.55"/>
+  <path d="M180 390 Q300 470 420 390" stroke="#B7E4C7" stroke-width="2.5" opacity="0.4"/>
+  <rect x="48" y="610" width="504" height="62" rx="14" fill="#1B4332" fill-opacity="0.08"/>
+  <text x="300" y="648" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1B4332" letter-spacing="2">KHIMAR &amp; BERGO SYAR'I</text>
+</svg>
+

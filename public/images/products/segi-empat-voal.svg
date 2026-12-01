@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F7F2"/>
+      <stop offset="100%" stop-color="#E3EAE0"/>
+    </linearGradient>
+    <linearGradient id="voal1" x1="140" y1="150" x2="460" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7A9E89"/>
+      <stop offset="100%" stop-color="#2D6A4F"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <circle cx="300" cy="340" r="210" fill="#FFFFFF" fill-opacity="0.55"/>
+  <polygon points="300,135 480,335 300,545 120,335" fill="url(#voal1)" rx="16"/>
+  <polygon points="300,175 435,335 300,505 165,335" fill="#95B8A3" fill-opacity="0.72"/>
+  <polygon points="300,215 390,335 300,465 210,335" stroke="#F4F8F5" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+  <rect x="48" y="610" width="504" height="62" rx="14" fill="#1B4332" fill-opacity="0.08"/>
+  <text x="300" y="648" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1B4332" letter-spacing="2">SEGI EMPAT VOAL</text>
+</svg>
+
