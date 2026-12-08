@@ -6,8 +6,8 @@
 @section('content')
 <div class="space-y-5">
     <form method="GET" action="{{ route('admin.orders.index') }}" class="flex flex-wrap gap-2.5 items-center">
-        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari no. invoice / nama pelanggan..." class="rounded-xl border border-[#D8CEC0] bg-white px-3.5 py-2 text-sm w-64">
-        <select name="status" class="rounded-xl border border-[#D8CEC0] bg-white px-3 py-2 text-sm">
+        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari no. invoice / nama pelanggan..." class="rounded-xl border border-[#D4D4D4] bg-white px-3.5 py-2 text-sm w-64">
+        <select name="status" class="rounded-xl border border-[#D4D4D4] bg-white px-3 py-2 text-sm">
             <option value="">Semua Status Pesanan</option>
             <option value="pending_payment" @selected(request('status') === 'pending_payment')>Menunggu Pembayaran</option>
             <option value="processing" @selected(request('status') === 'processing')>Sedang Diproses</option>
@@ -15,19 +15,19 @@
             <option value="completed" @selected(request('status') === 'completed')>Selesai</option>
             <option value="cancelled" @selected(request('status') === 'cancelled')>Dibatalkan</option>
         </select>
-        <select name="payment_status" class="rounded-xl border border-[#D8CEC0] bg-white px-3 py-2 text-sm">
+        <select name="payment_status" class="rounded-xl border border-[#D4D4D4] bg-white px-3 py-2 text-sm">
             <option value="">Semua Pembayaran</option>
             <option value="paid" @selected(request('payment_status') === 'paid')>Lunas</option>
             <option value="pending" @selected(request('payment_status') === 'pending')>Pending</option>
             <option value="expired" @selected(request('payment_status') === 'expired')>Kedaluwarsa</option>
             <option value="failed" @selected(request('payment_status') === 'failed')>Gagal</option>
         </select>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-sm font-semibold cursor-pointer">Filter</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-[#1C1917] text-white text-sm font-semibold cursor-pointer">Filter</button>
     </form>
 
-    <div class="bg-white rounded-2xl border border-[#E6DDD0] overflow-x-auto">
+    <div class="bg-white rounded-2xl border border-[#E5E5E5] overflow-x-auto">
         <table class="w-full text-sm">
-            <thead class="bg-[#FAF7F2] text-xs uppercase text-[#6B7280]">
+            <thead class="bg-[#FAF8F5] text-xs uppercase text-[#6B7280]">
                 <tr>
                     <th class="px-4 py-3 text-left">No. Pesanan</th>
                     <th class="px-4 py-3 text-left">Pelanggan</th>
@@ -40,9 +40,9 @@
             </thead>
             <tbody class="divide-y divide-[#F1EAE0]">
                 @forelse($orders as $order)
-                    <tr class="hover:bg-[#FAF7F2]/50">
+                    <tr class="hover:bg-[#FAF8F5]/50">
                         <td class="px-4 py-3">
-                            <p class="font-mono font-bold text-xs text-[#1B4332]">{{ $order->order_number }}</p>
+                            <p class="font-mono font-bold text-xs text-[#1C1917]">{{ $order->order_number }}</p>
                             <p class="text-[11px] text-[#6B7280]">{{ $order->created_at->format('d M Y, H:i') }}</p>
                         </td>
                         <td class="px-4 py-3">
@@ -56,15 +56,15 @@
                             </span>
                         </td>
                         <td class="px-4 py-3 text-center">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F3ECE1] text-[#1B4332]">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F4EDE4] text-[#1C1917]">
                                 {{ $order->statusLabel() }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-right font-bold text-[#1B4332]">
+                        <td class="px-4 py-3 text-right font-bold text-[#1C1917]">
                             Rp {{ number_format($order->total_amount, 0, ',', '.') }}
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <a href="{{ route('admin.orders.show', $order) }}" class="px-3 py-1.5 rounded-lg bg-[#E8EFEA] text-[#1B4332] text-xs font-bold hover:bg-[#D5E3DA]">
+                            <a href="{{ route('admin.orders.show', $order) }}" class="px-3 py-1.5 rounded-lg bg-[#F4EDE4] text-[#1C1917] text-xs font-bold hover:bg-[#E7DDD2]">
                                 Kelola
                             </a>
                         </td>

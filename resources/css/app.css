@@ -8,23 +8,37 @@
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-serif: 'Playfair Display', Georgia, serif;
-    --color-emerald-deep: #1B4332;
-    --color-emerald-sage: #2D6A4F;
-    --color-cream: #FAF7F2;
-    --color-sand: #F3ECE1;
-    --color-terracotta: #B5835A;
-    --color-rose-dust: #C0846C;
+    --color-ink: #1C1917;
+    --color-espresso: #3E2723;
+    --color-mocha: #6F4E37;
+    --color-sand: #C8A98E;
+    --color-latte: #F4EDE4;
+    --color-surface: #F7F7F7;
 }
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        background-color: #FAF7F2;
-        color: #1F2421;
+        background-color: #FFFFFF;
+        color: #1C1917;
         font-family: var(--font-sans);
     }
 
     h1, h2, .font-display {
         font-family: var(--font-serif);
+    }
+}
+
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 }
 

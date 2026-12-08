@@ -4,18 +4,18 @@
 @section('header', 'Tambah Produk Baru')
 
 @section('content')
-<div class="max-w-4xl bg-white rounded-3xl border border-[#E6DDD0] p-6 sm:p-8">
+<div class="max-w-4xl bg-white rounded-3xl border border-[#E5E5E5] p-6 sm:p-8">
     <form method="POST" action="{{ route('admin.products.store') }}" enctype="multipart/form-data" class="space-y-6">
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Nama Produk</label>
-                <input type="text" name="name" value="{{ old('name') }}" required class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Nama Produk</label>
+                <input type="text" name="name" value="{{ old('name') }}" required class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">
             </div>
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Kategori</label>
-                <select name="category_id" required class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm bg-white">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Kategori</label>
+                <select name="category_id" required class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm bg-white">
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
                     @endforeach
@@ -25,27 +25,27 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Harga (Rp)</label>
-                <input type="number" name="price" value="{{ old('price', 45000) }}" min="1000" required class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Harga (Rp)</label>
+                <input type="number" name="price" value="{{ old('price', 45000) }}" min="1000" required class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">
             </div>
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">SKU (Opsional)</label>
-                <input type="text" name="sku" value="{{ old('sku') }}" placeholder="Otomatis jika kosong" class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">SKU (Opsional)</label>
+                <input type="text" name="sku" value="{{ old('sku') }}" placeholder="Otomatis jika kosong" class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">
             </div>
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Ukuran</label>
-                <input type="text" name="size" value="{{ old('size', '180 x 75 cm') }}" class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Ukuran</label>
+                <input type="text" name="size" value="{{ old('size', '180 x 75 cm') }}" class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">
             </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Bahan</label>
-                <input type="text" name="material" value="{{ old('material') }}" placeholder="Ceruty Babydoll, Voal Ultrafine..." class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Bahan</label>
+                <input type="text" name="material" value="{{ old('material') }}" placeholder="Ceruty Babydoll, Voal Ultrafine..." class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">
             </div>
             <div>
-                <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Ilustrasi Bawaan</label>
-                <select name="image_preset" class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm bg-white">
+                <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Ilustrasi Bawaan</label>
+                <select name="image_preset" class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm bg-white">
                     @foreach($defaultImages as $path => $label)
                         <option value="{{ $path }}">{{ $label }}</option>
                     @endforeach
@@ -54,31 +54,31 @@
         </div>
 
         <div>
-            <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Atau Upload Foto Produk (Opsional)</label>
+            <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Atau Upload Foto Produk (Opsional)</label>
             <input type="file" name="image" accept="image/*" class="text-sm">
         </div>
 
         <div>
-            <label class="block text-xs font-bold uppercase text-[#34403A] mb-1">Deskripsi Produk</label>
-            <textarea name="description" rows="3" class="w-full rounded-xl border border-[#D8CEC0] px-3.5 py-2.5 text-sm">{{ old('description') }}</textarea>
+            <label class="block text-xs font-bold uppercase text-[#404040] mb-1">Deskripsi Produk</label>
+            <textarea name="description" rows="3" class="w-full rounded-xl border border-[#D4D4D4] px-3.5 py-2.5 text-sm">{{ old('description') }}</textarea>
         </div>
 
         <div class="flex gap-6 text-sm">
             <label class="flex items-center gap-2">
-                <input type="checkbox" name="is_featured" value="1" class="rounded text-[#1B4332]">
+                <input type="checkbox" name="is_featured" value="1" class="rounded text-[#1C1917]">
                 <span>Tampilkan sebagai Produk Unggulan</span>
             </label>
             <label class="flex items-center gap-2">
-                <input type="checkbox" name="is_active" value="1" checked class="rounded text-[#1B4332]">
+                <input type="checkbox" name="is_active" value="1" checked class="rounded text-[#1C1917]">
                 <span>Aktif dijual</span>
             </label>
         </div>
 
         {{-- Dynamic Color Variants --}}
-        <div class="pt-4 border-t border-[#EAE2D6] space-y-3">
+        <div class="pt-4 border-t border-[#E5E5E5] space-y-3">
             <div class="flex items-center justify-between">
-                <h2 class="font-display font-bold text-lg text-[#1B4332]">Varian Warna &amp; Stok Awal</h2>
-                <button type="button" id="add-variant-btn" class="px-3 py-1.5 rounded-lg bg-[#E8EFEA] text-[#1B4332] text-xs font-bold cursor-pointer">
+                <h2 class="font-display font-bold text-lg text-[#1C1917]">Varian Warna &amp; Stok Awal</h2>
+                <button type="button" id="add-variant-btn" class="px-3 py-1.5 rounded-lg bg-[#F4EDE4] text-[#1C1917] text-xs font-bold cursor-pointer">
                     + Tambah Warna
                 </button>
             </div>
@@ -86,13 +86,13 @@
             <div id="variants-container" class="space-y-2.5">
                 <div class="variant-row grid grid-cols-12 gap-2 items-center">
                     <div class="col-span-5">
-                        <input type="text" name="variants[0][color_name]" placeholder="Nama Warna (mis. Dusty Pink)" required class="w-full rounded-xl border border-[#D8CEC0] px-3 py-2 text-sm">
+                        <input type="text" name="variants[0][color_name]" placeholder="Nama Warna (mis. Dusty Pink)" required class="w-full rounded-xl border border-[#D4D4D4] px-3 py-2 text-sm">
                     </div>
                     <div class="col-span-2">
-                        <input type="color" name="variants[0][color_hex]" value="#D8A7B1" class="w-full h-9 rounded-lg border border-[#D8CEC0] p-1">
+                        <input type="color" name="variants[0][color_hex]" value="#D8A7B1" class="w-full h-9 rounded-lg border border-[#D4D4D4] p-1">
                     </div>
                     <div class="col-span-3">
-                        <input type="number" name="variants[0][stock]" value="10" min="0" required placeholder="Stok" class="w-full rounded-xl border border-[#D8CEC0] px-3 py-2 text-sm">
+                        <input type="number" name="variants[0][stock]" value="10" min="0" required placeholder="Stok" class="w-full rounded-xl border border-[#D4D4D4] px-3 py-2 text-sm">
                     </div>
                     <div class="col-span-2 text-right">
                         <button type="button" class="remove-variant text-xs text-red-600 font-semibold cursor-pointer">Hapus</button>
@@ -102,10 +102,10 @@
         </div>
 
         <div class="flex gap-3 pt-2">
-            <button type="submit" class="px-6 py-3 rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-bold text-sm cursor-pointer">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#1C1917] hover:bg-[#6F4E37] text-white font-bold text-sm cursor-pointer">
                 Simpan Produk
             </button>
-            <a href="{{ route('admin.products.index') }}" class="px-5 py-3 rounded-xl border border-[#D8CEC0] text-sm font-semibold text-[#5C6460]">
+            <a href="{{ route('admin.products.index') }}" class="px-5 py-3 rounded-xl border border-[#D4D4D4] text-sm font-semibold text-[#5C6460]">
                 Batal
             </a>
         </div>
@@ -120,13 +120,13 @@
         row.className = 'variant-row grid grid-cols-12 gap-2 items-center';
         row.innerHTML = `
             <div class="col-span-5">
-                <input type="text" name="variants[${variantIdx}][color_name]" placeholder="Nama Warna" required class="w-full rounded-xl border border-[#D8CEC0] px-3 py-2 text-sm">
+                <input type="text" name="variants[${variantIdx}][color_name]" placeholder="Nama Warna" required class="w-full rounded-xl border border-[#D4D4D4] px-3 py-2 text-sm">
             </div>
             <div class="col-span-2">
-                <input type="color" name="variants[${variantIdx}][color_hex]" value="#1B4332" class="w-full h-9 rounded-lg border border-[#D8CEC0] p-1">
+                <input type="color" name="variants[${variantIdx}][color_hex]" value="#1C1917" class="w-full h-9 rounded-lg border border-[#D4D4D4] p-1">
             </div>
             <div class="col-span-3">
-                <input type="number" name="variants[${variantIdx}][stock]" value="10" min="0" required class="w-full rounded-xl border border-[#D8CEC0] px-3 py-2 text-sm">
+                <input type="number" name="variants[${variantIdx}][stock]" value="10" min="0" required class="w-full rounded-xl border border-[#D4D4D4] px-3 py-2 text-sm">
             </div>
             <div class="col-span-2 text-right">
                 <button type="button" class="remove-variant text-xs text-red-600 font-semibold cursor-pointer">Hapus</button>

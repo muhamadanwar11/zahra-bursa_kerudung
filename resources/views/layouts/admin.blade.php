@@ -10,13 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F5F3EE] text-[#1F2421] antialiased">
+<body class="min-h-screen bg-[#F5F3EE] text-[#1C1917] antialiased">
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Sidebar --}}
-        <aside class="w-full lg:w-64 bg-[#1B4332] text-[#E6ECE8] shrink-0 flex flex-col">
-            <div class="p-5 border-b border-[#2D6A4F]">
+        <aside class="w-full lg:w-64 bg-[#1C1917] text-[#E6ECE8] shrink-0 flex flex-col">
+            <div class="p-5 border-b border-[#6F4E37]">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#E8C59B] text-[#1B4332] flex items-center justify-center font-display font-bold text-lg">
+                    <div class="w-9 h-9 rounded-lg bg-[#D4B89B] text-[#1C1917] flex items-center justify-center font-display font-bold text-lg">
                         Z
                     </div>
                     <div>
@@ -27,31 +27,31 @@
             </div>
 
             <nav class="p-3 space-y-1 flex-1 text-sm">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Dashboard Ringkasan
                 </a>
-                <a href="{{ route('admin.categories.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.categories.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.categories.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.categories.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Kategori Produk
                 </a>
-                <a href="{{ route('admin.products.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.products.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.products.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.products.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Produk &amp; Varian Warna
                 </a>
-                <a href="{{ route('admin.stock.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.stock.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.stock.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.stock.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Manajemen Stok
                 </a>
-                <a href="{{ route('admin.orders.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.orders.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.orders.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.orders.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Pesanan &amp; Pembayaran
                 </a>
-                <a href="{{ route('admin.members.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.members.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.members.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.members.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Keanggotaan Digital
                 </a>
-                <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.reports.*') ? 'bg-[#2D6A4F] text-white font-semibold' : 'hover:bg-[#245540] text-[#D8E2DC]' }}">
+                <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.reports.*') ? 'bg-[#6F4E37] text-white font-semibold' : 'hover:bg-[#245540] text-[#E5E5E5]' }}">
                     Laporan Penjualan
                 </a>
             </nav>
 
-            <div class="p-4 border-t border-[#2D6A4F] space-y-2 text-xs">
-                <a href="{{ route('home') }}" class="block w-full text-center py-2 rounded-lg bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-white font-medium transition">
+            <div class="p-4 border-t border-[#6F4E37] space-y-2 text-xs">
+                <a href="{{ route('home') }}" class="block w-full text-center py-2 rounded-lg bg-[#FAF8F5]/10 hover:bg-[#FAF8F5]/20 text-white font-medium transition">
                     Lihat Etalase Toko
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
@@ -65,11 +65,11 @@
 
         {{-- Main Area --}}
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white border-b border-[#E6DDD0] px-6 py-4 flex items-center justify-between gap-4">
-                <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1B4332]">
+            <header class="bg-white border-b border-[#E5E5E5] px-6 py-4 flex items-center justify-between gap-4">
+                <h1 class="font-display text-xl sm:text-2xl font-bold text-[#1C1917]">
                     @yield('header', 'Panel Pengelola')
                 </h1>
-                <span class="text-xs px-3 py-1 rounded-full bg-[#E8EFEA] text-[#1B4332] font-semibold">
+                <span class="text-xs px-3 py-1 rounded-full bg-[#F4EDE4] text-[#1C1917] font-semibold">
                     {{ strtoupper(auth()->user()->role) }} • {{ auth()->user()->name }}
                 </span>
             </header>

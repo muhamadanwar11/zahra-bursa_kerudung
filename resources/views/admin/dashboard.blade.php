@@ -7,41 +7,41 @@
 <div class="space-y-6">
     {{-- KPI Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl border border-[#E6DDD0] p-5">
+        <div class="bg-white rounded-2xl border border-[#E5E5E5] p-5">
             <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Total Penjualan Lunas</p>
-            <p class="text-2xl font-bold text-[#1B4332] mt-2">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</p>
+            <p class="text-2xl font-bold text-[#1C1917] mt-2">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</p>
             <p class="text-xs text-emerald-700 mt-1">{{ $totalOrders }} total pesanan tercatat</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E6DDD0] p-5">
+        <div class="bg-white rounded-2xl border border-[#E5E5E5] p-5">
             <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Pesanan Aktif / Pending</p>
             <p class="text-2xl font-bold text-amber-700 mt-2">{{ $pendingOrders }}</p>
             <p class="text-xs text-[#6B7280] mt-1">Perlu dipantau / diproses</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E6DDD0] p-5">
+        <div class="bg-white rounded-2xl border border-[#E5E5E5] p-5">
             <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Total Produk &amp; Stok</p>
-            <p class="text-2xl font-bold text-[#1B4332] mt-2">{{ $totalProducts }} Produk</p>
+            <p class="text-2xl font-bold text-[#1C1917] mt-2">{{ $totalProducts }} Produk</p>
             <p class="text-xs text-[#6B7280] mt-1">{{ number_format($totalStockUnits) }} pcs total semua warna</p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E6DDD0] p-5">
+        <div class="bg-white rounded-2xl border border-[#E5E5E5] p-5">
             <p class="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Member Digital Aktif</p>
-            <p class="text-2xl font-bold text-[#1B4332] mt-2">{{ $activeMembers }}</p>
-            <p class="text-xs text-[#B5835A] mt-1">Berhak diskon 10% otomatis</p>
+            <p class="text-2xl font-bold text-[#1C1917] mt-2">{{ $activeMembers }}</p>
+            <p class="text-xs text-[#6F4E37] mt-1">Berhak diskon 10% otomatis</p>
         </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {{-- Recent Orders --}}
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6DDD0] overflow-hidden">
-            <div class="px-5 py-4 border-b border-[#EAE2D6] flex items-center justify-between">
-                <h2 class="font-display font-bold text-[#1B4332] text-lg">Pesanan Terbaru</h2>
-                <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-[#1B4332] hover:underline">Lihat Semua &rarr;</a>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E5E5E5] flex items-center justify-between">
+                <h2 class="font-display font-bold text-[#1C1917] text-lg">Pesanan Terbaru</h2>
+                <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-[#1C1917] hover:underline">Lihat Semua &rarr;</a>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
-                    <thead class="bg-[#FAF7F2] text-xs uppercase text-[#6B7280]">
+                    <thead class="bg-[#FAF8F5] text-xs uppercase text-[#6B7280]">
                         <tr>
                             <th class="px-4 py-3 text-left">Order</th>
                             <th class="px-4 py-3 text-left">Pelanggan</th>
@@ -51,9 +51,9 @@
                     </thead>
                     <tbody class="divide-y divide-[#F1EAE0]">
                         @forelse($recentOrders as $order)
-                            <tr class="hover:bg-[#FAF7F2]/60">
+                            <tr class="hover:bg-[#FAF8F5]/60">
                                 <td class="px-4 py-3 font-mono text-xs font-bold">
-                                    <a href="{{ route('admin.orders.show', $order) }}" class="text-[#1B4332] hover:underline">
+                                    <a href="{{ route('admin.orders.show', $order) }}" class="text-[#1C1917] hover:underline">
                                         {{ $order->order_number }}
                                     </a>
                                 </td>
@@ -78,16 +78,16 @@
         </div>
 
         {{-- Low Stock Variants --}}
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E6DDD0] overflow-hidden">
-            <div class="px-5 py-4 border-b border-[#EAE2D6] flex items-center justify-between">
-                <h2 class="font-display font-bold text-[#1B4332] text-lg">Peringatan Stok Menipis (&le; 5)</h2>
-                <a href="{{ route('admin.stock.index', ['low_stock' => 1]) }}" class="text-xs font-semibold text-[#1B4332] hover:underline">Kelola Stok &rarr;</a>
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#E5E5E5] flex items-center justify-between">
+                <h2 class="font-display font-bold text-[#1C1917] text-lg">Peringatan Stok Menipis (&le; 5)</h2>
+                <a href="{{ route('admin.stock.index', ['low_stock' => 1]) }}" class="text-xs font-semibold text-[#1C1917] hover:underline">Kelola Stok &rarr;</a>
             </div>
             <div class="divide-y divide-[#F1EAE0]">
                 @forelse($lowStockVariants as $variant)
                     <div class="px-5 py-3 flex items-center justify-between text-sm">
                         <div>
-                            <p class="font-semibold text-[#1F2421]">{{ $variant->product->name }}</p>
+                            <p class="font-semibold text-[#1C1917]">{{ $variant->product->name }}</p>
                             <p class="text-xs text-[#5C6460] flex items-center gap-1.5 mt-0.5">
                                 <span class="w-3 h-3 rounded-full inline-block border border-black/15" style="background-color: {{ $variant->color_hex }}"></span>
                                 {{ $variant->color_name }}

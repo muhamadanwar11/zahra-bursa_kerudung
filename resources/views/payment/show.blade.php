@@ -10,20 +10,20 @@
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <p class="text-xs uppercase tracking-widest text-[#8C6D46] font-bold">Payment Gateway Terintegrasi</p>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#1B4332]">Pembayaran Pesanan {{ $order->order_number }}</h1>
+            <p class="text-xs uppercase tracking-widest text-[#6F4E37] font-bold">Payment Gateway Terintegrasi</p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#1C1917]">Pembayaran Pesanan {{ $order->order_number }}</h1>
         </div>
-        <a href="{{ route('orders.show', $order) }}" class="px-4 py-2 rounded-xl border border-[#D8CEC0] text-sm font-semibold text-[#1B4332] hover:bg-[#F3ECE1] transition">
+        <a href="{{ route('orders.show', $order) }}" class="px-4 py-2 rounded-xl border border-[#D4D4D4] text-sm font-semibold text-[#1C1917] hover:bg-[#F4EDE4] transition">
             Lihat Detail Pesanan
         </a>
     </div>
 
     {{-- Status Card --}}
-    <div class="bg-white rounded-3xl border border-[#E6DDD0] p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#EAE2D6]">
+    <div class="bg-white rounded-3xl border border-[#E5E5E5] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
             <div>
                 <p class="text-xs text-[#6B7280]">Total Pembayaran</p>
-                <p class="text-3xl font-bold text-[#1B4332]">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</p>
+                <p class="text-3xl font-bold text-[#1C1917]">Rp {{ number_format($order->total_amount, 0, ',', '.') }}</p>
                 @if($order->discount_amount > 0)
                     <p class="text-xs text-emerald-700 font-semibold mt-1">
                         Sudah termasuk Diskon Member {{ (int) $order->member_discount_rate }}% (-Rp {{ number_format($order->discount_amount, 0, ',', '.') }})
@@ -44,15 +44,15 @@
                 <div class="space-y-3 text-sm">
                     <div>
                         <p class="text-xs text-[#6B7280]">Metode / Kanal Pembayaran</p>
-                        <p class="font-bold text-[#1B4332] text-base">{{ $payment->channelLabel() }}</p>
+                        <p class="font-bold text-[#1C1917] text-base">{{ $payment->channelLabel() }}</p>
                     </div>
                     <div>
                         <p class="text-xs text-[#6B7280]">Referensi Transaksi</p>
-                        <p class="font-mono text-xs bg-[#FAF7F2] px-3 py-1.5 rounded-lg border border-[#EAE2D6] inline-block">{{ $payment->payment_reference }}</p>
+                        <p class="font-mono text-xs bg-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E5E5E5] inline-block">{{ $payment->payment_reference }}</p>
                     </div>
                     <div>
                         <p class="text-xs text-[#6B7280]">Nomor Virtual Account / Kode Bayar</p>
-                        <p class="font-mono text-lg font-bold text-[#1B4332] tracking-wider">{{ $payment->va_or_payment_code }}</p>
+                        <p class="font-mono text-lg font-bold text-[#1C1917] tracking-wider">{{ $payment->va_or_payment_code }}</p>
                     </div>
                     @if($payment->expired_at && $order->payment_status === 'pending')
                         <p class="text-xs text-[#6B7280]">
@@ -66,10 +66,10 @@
                     @endif
                 </div>
 
-                <div class="bg-[#FAF7F2] rounded-2xl border border-[#EAE2D6] p-5 text-center space-y-3">
+                <div class="bg-[#FAF8F5] rounded-2xl border border-[#E5E5E5] p-5 text-center space-y-3">
                     @if($payment->payment_channel === 'qris')
                         {{-- Clean SVG QR Representation --}}
-                        <svg class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-[#D8CEC0]" viewBox="0 0 100 100" fill="#1B4332">
+                        <svg class="w-36 h-36 mx-auto bg-white p-2 rounded-xl border border-[#D4D4D4]" viewBox="0 0 100 100" fill="#1C1917">
                             <rect x="8" y="8" width="24" height="24" rx="2"/>
                             <rect x="13" y="13" width="14" height="14" fill="#FFF"/>
                             <rect x="17" y="17" width="6" height="6"/>
@@ -86,7 +86,7 @@
                         </svg>
                         <p class="text-xs text-[#5C6460]">Scan QRIS di atas melalui aplikasi Mobile Banking / E-Wallet Anda.</p>
                     @else
-                        <p class="text-xs uppercase tracking-wider font-bold text-[#8C6D46]">Instruksi Transfer Otomatis</p>
+                        <p class="text-xs uppercase tracking-wider font-bold text-[#6F4E37]">Instruksi Transfer Otomatis</p>
                         <p class="text-xs text-[#5C6460] leading-relaxed">
                             Masukkan nomor Virtual Account <strong>{{ $payment->va_or_payment_code }}</strong> pada menu pembayaran {{ $payment->channelLabel() }} dengan nominal tepat <strong>Rp {{ number_format($payment->amount, 0, ',', '.') }}</strong>.
                         </p>
@@ -99,7 +99,7 @@
                 <div class="mt-4 p-5 rounded-2xl bg-[#EEF5F0] border border-[#C6DEC9] space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <p class="text-xs uppercase tracking-wider font-bold text-[#1B4332]">Sandbox Simulator Payment Gateway</p>
+                            <p class="text-xs uppercase tracking-wider font-bold text-[#1C1917]">Sandbox Simulator Payment Gateway</p>
                             <p class="text-xs text-[#3D5A47]">Uji notifikasi callback payment gateway untuk memperbarui status pembayaran secara otomatis (Endpoint Webhook: <code>POST /payment-gateway/webhook</code>).</p>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                         <form method="POST" action="{{ route('payment.simulate', $order) }}">
                             @csrf
                             <input type="hidden" name="transaction_status" value="settlement">
-                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1C1917] hover:bg-[#6F4E37] text-white text-xs font-bold shadow-sm transition cursor-pointer">
                                 Simulasikan Bayar Lunas (Settlement)
                             </button>
                         </form>
@@ -135,7 +135,7 @@
                     <p class="text-sm font-semibold text-emerald-900">
                         Pembayaran telah diterima dan terverifikasi otomatis. Pesanan Anda sedang diproses oleh tim Zahra Bursa Kerudung.
                     </p>
-                    <a href="{{ route('orders.invoice', $order) }}" class="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold">
+                    <a href="{{ route('orders.invoice', $order) }}" class="px-4 py-2 rounded-xl bg-[#1C1917] text-white text-xs font-bold">
                         Cetak Invoice
                     </a>
                 </div>
