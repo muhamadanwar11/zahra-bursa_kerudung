@@ -9,11 +9,28 @@ use Illuminate\Support\Str;
 
 class CategoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categories = Category::withCount('products')->orderBy('name')->paginate(15);
+        $query = Category::withCount('products')->orderBy('name');
 
-        return view('admin.categories.index', compact('categories'));
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $categories = $query->paginate(12)->withQueryString();
+
+        $totalCategories = Category::count();
+        $activeCategories = Category::where('is_active', true)->count();
+
+        return view('admin.categories.index', compact('categories', 'totalCategories', 'activeCategories'));
     }
 
     public function store(Request $request)

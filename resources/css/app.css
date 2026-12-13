@@ -7,7 +7,7 @@
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --color-ink: #1C1917;
     --color-espresso: #3E2723;
     --color-mocha: #6F4E37;
@@ -27,8 +27,9 @@
         font-family: var(--font-sans);
     }
 
-    h1, h2, .font-display {
-        font-family: var(--font-serif);
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
     }
 }
 

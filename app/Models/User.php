@@ -17,6 +17,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'avatar_path',
         'phone',
         'address',
         'city',
@@ -36,6 +37,35 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (! $this->avatar_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->avatar_path, 'http')) {
+            return $this->avatar_path;
+        }
+
+        return asset('storage/' . ltrim($this->avatar_path, '/'));
+    }
+
+    public function getInitialsAttribute(): string
+    {
+        $parts = preg_split('/\s+/', trim((string) $this->name)) ?: [];
+        $parts = array_values(array_filter($parts));
+
+        if (count($parts) === 0) {
+            return '?';
+        }
+
+        if (count($parts) === 1) {
+            return strtoupper(mb_substr($parts[0], 0, 1));
+        }
+
+        return strtoupper(mb_substr($parts[0], 0, 1) . mb_substr($parts[1], 0, 1));
     }
 
     public function membership(): HasOne

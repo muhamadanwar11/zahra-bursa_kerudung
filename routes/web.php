@@ -57,7 +57,10 @@ Route::middleware('auth')->group(function () {
 
     // Keanggotaan Digital (Diskon 10%) & Profil
     Route::get('/member-digital', [MemberController::class, 'index'])->name('member.index');
+    Route::post('/member-digital/daftar', [MemberController::class, 'register'])->name('member.register');
+    Route::post('/member-digital/verifikasi', [MemberController::class, 'verify'])->name('member.verify');
     Route::post('/member-digital/aktivasi', [MemberController::class, 'activate'])->name('member.activate');
+    Route::get('/profil-saya', [MemberController::class, 'profile'])->name('member.profile');
     Route::put('/profil', [MemberController::class, 'updateProfile'])->name('member.profile.update');
 });
 

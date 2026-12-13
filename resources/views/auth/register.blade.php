@@ -46,10 +46,10 @@
             </div>
 
             <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#FAF3E8] border border-[#E8D5B7] cursor-pointer">
-                <input type="checkbox" name="join_member" value="1" checked class="mt-0.5 rounded border-[#D4D4D4] text-[#1C1917]">
+                <input type="checkbox" name="join_member" value="1" @checked(old('join_member')) class="mt-0.5 rounded border-[#D4D4D4] text-[#1C1917]">
                 <span class="text-xs text-[#6E4921] leading-relaxed">
-                    <strong class="block text-sm text-[#1C1917]">Aktifkan Kartu Member Digital Gratis (Diskon 10%)</strong>
-                    Dapatkan potongan harga otomatis 10% untuk setiap pembelanjaan tanpa perlu membawa kartu fisik.
+                    <strong class="block text-sm text-[#1C1917]">Daftar Kartu Member Digital (Opsional, Diskon 10%)</strong>
+                    Centang jika Anda ingin langsung menjadi member. Anda juga dapat mendaftar nanti melalui halaman Keanggotaan.
                 </span>
             </label>
 
