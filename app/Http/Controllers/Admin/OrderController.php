@@ -38,7 +38,7 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        $order->load(['user.membership', 'items', 'payments', 'latestPayment']);
+        $order->load(['user.membership', 'items.product', 'payments', 'latestPayment']);
 
         return view('admin.orders.show', compact('order'));
     }
@@ -49,6 +49,21 @@ class OrderController extends Controller
             'status' => ['required', 'in:pending_payment,processing,shipped,completed,cancelled'],
             'tracking_number' => ['nullable', 'string', 'max:80'],
         ]);
+
+        $order->loadMissing('latestPayment');
+
+        $gatewayStatus = strtolower((string) ($order->latestPayment?->transaction_status ?? ''));
+        $paymentConfirmed = $order->payment_status === 'paid' || in_array($gatewayStatus, ['settlement', 'capture'], true);
+
+        if ($paymentConfirmed && $validated['status'] === 'pending_payment') {
+            return redirect()->route('admin.orders.show', $order)
+                ->with('error', 'Pesanan yang sudah dibayar tidak dapat dikembalikan ke status Menunggu Pembayaran.');
+        }
+
+        if ($order->status === 'cancelled' && $validated['status'] !== 'cancelled') {
+            return redirect()->route('admin.orders.show', $order)
+                ->with('error', 'Pesanan yang dibatalkan tidak dapat diubah ke status lain.');
+        }
 
         $previousStatus = $order->status;
 

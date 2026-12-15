@@ -57,12 +57,19 @@ Route::middleware('auth')->group(function () {
 
     // Keanggotaan Digital (Diskon 10%) & Profil
     Route::get('/member-digital', [MemberController::class, 'index'])->name('member.index');
+    Route::get('/member-digital/daftar', [MemberController::class, 'showRegister'])->name('member.register.show');
     Route::post('/member-digital/daftar', [MemberController::class, 'register'])->name('member.register');
+    Route::get('/member-digital/pembayaran', [MemberController::class, 'showPayment'])->name('member.payment.show');
+    Route::post('/member-digital/pembayaran/simulasi', [MemberController::class, 'simulatePayment'])->name('member.payment.simulate');
+    Route::get('/member-digital/aktivasi', [MemberController::class, 'showActivate'])->name('member.activate.show');
     Route::post('/member-digital/verifikasi', [MemberController::class, 'verify'])->name('member.verify');
     Route::post('/member-digital/aktivasi', [MemberController::class, 'activate'])->name('member.activate');
     Route::get('/profil-saya', [MemberController::class, 'profile'])->name('member.profile');
     Route::put('/profil', [MemberController::class, 'updateProfile'])->name('member.profile.update');
 });
+
+// Verifikasi kartu member (QR) - publik, read-only
+Route::get('/member-digital/kartu/{code}', [MemberController::class, 'verifyCard'])->name('member.card.verify');
 
 // Panel Admin (Owner & Karyawan Zahra Bursa Kerudung)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {

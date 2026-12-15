@@ -16,11 +16,9 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-18 sm:h-20 gap-4 sm:gap-8">
-                {{-- Brand --}}
+                                {{-- Brand --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 group">
-                    <div class="w-9 h-9 rounded-full bg-[#1C1917] text-white flex items-center justify-center text-base font-bold tracking-tight group-hover:bg-[#6F4E37] transition-colors">
-                        Z
-                    </div>
+                    <img src="{{ asset('images/logo-zahra.png') }}" alt="Zahra Bursa Kerudung" class="h-9 w-auto object-contain">
                     <div>
                         <span class="text-base sm:text-lg font-bold tracking-tight text-[#1C1917] block leading-none">
                             Zahra Bursa Kerudung

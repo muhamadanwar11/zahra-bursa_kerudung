@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Profil Saya — Zahra Bursa Kerudung')
 
@@ -8,7 +8,7 @@
     $showEditForm = $errors->any();
 @endphp
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
     {{-- Breadcrumb --}}
     <nav class="flex items-center gap-2 text-xs text-neutral-500 mb-5" aria-label="Breadcrumb">
         <a href="{{ route('home') }}" class="hover:text-[#1C1917] transition">Beranda</a>
@@ -16,14 +16,7 @@
         <span class="font-semibold text-[#1C1917]">Akun Saya</span>
     </nav>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {{-- Sidebar akun --}}
-        <div class="lg:col-span-4 xl:col-span-3">
-            <x-account-sidebar :user="$user" />
-        </div>
-
-        {{-- Konten profil --}}
-        <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+    <div class="space-y-5">
             {{-- Kartu header profil --}}
             <section class="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden">
                 <div class="h-24 sm:h-28 bg-gradient-to-r from-[#1C1917] via-[#3E2723] to-[#6F4E37] relative">
@@ -64,7 +57,7 @@
                     </div>
 
                     {{-- Ringkasan singkat --}}
-                    <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="rounded-xl bg-[#FAF7F3] border border-[#EFE7DD] px-4 py-3">
                             <p class="text-[10px] uppercase tracking-wider text-neutral-500 font-bold">Total Pesanan</p>
                             <p class="text-lg font-bold text-[#1C1917] mt-1">{{ $ordersCount }}</p>
@@ -73,7 +66,7 @@
                             <p class="text-[10px] uppercase tracking-wider text-neutral-500 font-bold">Pesanan Selesai</p>
                             <p class="text-lg font-bold text-[#1C1917] mt-1">{{ $completedOrdersCount }}</p>
                         </div>
-                        <div class="col-span-2 sm:col-span-1 rounded-xl bg-[#FAF7F3] border border-[#EFE7DD] px-4 py-3">
+                        <div class="rounded-xl bg-[#FAF7F3] border border-[#EFE7DD] px-4 py-3">
                             <p class="text-[10px] uppercase tracking-wider text-neutral-500 font-bold">Total Belanja</p>
                             <p class="text-lg font-bold text-[#6F4E37] mt-1">Rp {{ number_format($totalSpent, 0, ',', '.') }}</p>
                         </div>
@@ -83,7 +76,7 @@
 
             {{-- Mode tampilan --}}
             <div id="profile-view" class="{{ $showEditForm ? 'hidden' : '' }} space-y-5">
-                <section class="bg-white rounded-2xl border border-neutral-200/90 p-5 sm:p-7">
+                <section class="bg-white rounded-2xl border border-neutral-200/90 p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3 pb-4 border-b border-neutral-100">
                         <div>
                             <h2 class="text-lg font-bold text-[#1C1917]">Informasi Pribadi</h2>
@@ -92,7 +85,7 @@
                         <span class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-500 text-[10px] font-bold uppercase tracking-wider">Akun Pelanggan</span>
                     </div>
 
-                    <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+                    <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
                         <div class="min-w-0">
                             <dt class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Nama Lengkap</dt>
                             <dd class="text-sm font-semibold text-[#1C1917] mt-1 break-words">{{ $user->name }}</dd>
@@ -122,7 +115,7 @@
                     </dl>
                 </section>
 
-                <section class="bg-white rounded-2xl border border-neutral-200/90 p-5 sm:p-7">
+                <section class="bg-white rounded-2xl border border-neutral-200/90 p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-3 pb-4 border-b border-neutral-100">
                         <div>
                             <h2 class="text-lg font-bold text-[#1C1917]">Informasi Akun</h2>
@@ -131,7 +124,7 @@
                     </div>
 
                     <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="rounded-xl border border-neutral-200/80 p-4">
+                        <div class="rounded-xl border border-neutral-200/80 p-4 bg-[#FCFAF8]">
                             <p class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Status Keanggotaan</p>
                             @if($isMember)
                                 <span class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-100">
@@ -144,18 +137,18 @@
                                 </span>
                             @endif
                         </div>
-                        <div class="rounded-xl border border-neutral-200/80 p-4">
+                        <div class="rounded-xl border border-neutral-200/80 p-4 bg-[#FCFAF8]">
                             <p class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">ID Member</p>
                             <p class="font-mono text-sm font-bold text-[#1C1917] mt-2 break-all">{{ $user->membership?->member_code ?? '-' }}</p>
                             @if(! $isMember)
                                 <a href="{{ route('member.index') }}" class="inline-block text-xs font-semibold text-[#6F4E37] hover:underline mt-2">Daftar / verifikasi member &rarr;</a>
                             @endif
                         </div>
-                        <div class="rounded-xl border border-neutral-200/80 p-4">
+                        <div class="rounded-xl border border-neutral-200/80 p-4 bg-[#FCFAF8]">
                             <p class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Bergabung Sejak</p>
                             <p class="text-sm font-semibold text-[#1C1917] mt-2">{{ $user->created_at?->format('d F Y') ?? '-' }}</p>
                         </div>
-                        <div class="rounded-xl border border-neutral-200/80 p-4">
+                        <div class="rounded-xl border border-neutral-200/80 p-4 bg-[#FCFAF8]">
                             <p class="text-[11px] uppercase tracking-wider text-neutral-400 font-bold">Terakhir Diperbarui</p>
                             <p class="text-sm font-semibold text-[#1C1917] mt-2">{{ $user->updated_at?->format('d M Y, H:i') ?? '-' }}</p>
                         </div>
@@ -270,7 +263,6 @@
                     </div>
                 </form>
             </div>
-        </div>
     </div>
 </div>
 
