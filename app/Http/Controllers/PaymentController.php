@@ -46,8 +46,11 @@ class PaymentController extends Controller
             'triggered_by' => Auth::user()->email,
         ]);
 
+        $order->refresh();
         $message = match ($validated['transaction_status']) {
-            'settlement' => 'Notifikasi Payment Gateway: Pembayaran LUNAS! Status pesanan otomatis diperbarui ke Sedang Diproses.',
+            'settlement' => $order->delivery_method === 'shipping'
+                ? 'Notifikasi Payment Gateway: Pembayaran produk LUNAS. Status pesanan diperbarui ke Menunggu Informasi Ongkir (admin akan menghubungi via WhatsApp).'
+                : 'Notifikasi Payment Gateway: Pembayaran LUNAS! Status pesanan otomatis diperbarui ke Sedang Diproses.',
             'pending' => 'Status pembayaran tetap Menunggu Pembayaran.',
             'expire' => 'Notifikasi Payment Gateway: Pembayaran kedaluwarsa. Pesanan dibatalkan & stok dikembalikan.',
             'cancel' => 'Notifikasi Payment Gateway: Pembayaran dibatalkan. Pesanan dibatalkan & stok dikembalikan.',

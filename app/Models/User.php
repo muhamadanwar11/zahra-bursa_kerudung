@@ -83,6 +83,11 @@ class User extends Authenticatable
         return $this->hasOne(Cart::class);
     }
 
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(UserAddress::class);
+    }
+
     public function isAdmin(): bool
     {
         return in_array($this->role, ['admin', 'owner', 'staff'], true);

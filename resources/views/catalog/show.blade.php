@@ -111,7 +111,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4">
+                <div class="flex flex-wrap items-end gap-4">
                     <div>
                         <label for="quantity" class="block text-xs font-semibold text-[#5C6460] mb-1">Jumlah</label>
                         <input
@@ -125,13 +125,21 @@
                         >
                     </div>
 
-                    <div class="flex-1 pt-5">
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button
                             type="submit"
                             @disabled(! $firstAvailable)
+                            class="w-full py-3.5 px-6 rounded-xl border border-[#1C1917] text-[#1C1917] hover:bg-[#FAF8F5] disabled:border-gray-300 disabled:text-gray-400 disabled:cursor-not-allowed font-bold text-sm transition cursor-pointer"
+                        >
+                            {{ $firstAvailable ? '+ Tambah ke Keranjang' : 'Stok Sedang Habis' }}
+                        </button>
+                        <button
+                            type="submit"
+                            formaction="{{ route('cart.buy-now') }}"
+                            @disabled(! $firstAvailable)
                             class="w-full py-3.5 px-6 rounded-xl bg-[#1C1917] hover:bg-[#6F4E37] disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md transition cursor-pointer"
                         >
-                            {{ $firstAvailable ? '+ Tambah ke Keranjang Belanja' : 'Stok Sedang Habis' }}
+                            Beli Sekarang
                         </button>
                     </div>
                 </div>
@@ -145,7 +153,7 @@
             <h2 class="font-display text-2xl font-bold text-[#1C1917] mb-6">Produk Serupa Lainnya</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach($relatedProducts as $related)
-                    <x-product-card :product="$related" />
+                    <x-product-card :product="$related" :show-actions="false" />
                 @endforeach
             </div>
         </section>

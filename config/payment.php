@@ -12,6 +12,7 @@ return [
         'name' => 'Zahra Bursa Kerudung',
         'address' => 'Jalan Pramuka No. 9, Komplek Ruko IBC Blok B.9 dan B.36, Pakuwon, Kabupaten Garut, Jawa Barat 44117',
         'phone' => '0812-2345-6789',
+        'whatsapp' => env('STORE_WHATSAPP', '081223456789'),
         'instagram' => '@zahrabursakerudung',
         'tiktok' => '@zahrabursakerudung.garut',
         'hours' => 'Senin – Minggu, 08.00 – 20.00 WIB',

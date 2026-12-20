@@ -281,6 +281,36 @@
         <div class="px-5 sm:px-6 py-4 border-b border-[#EFE7DC]">
             <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-full bg-[#F4EDE4] text-[#6F4E37] flex items-center justify-center font-display font-bold text-sm shrink-0">07</span>
+                <h2 class="font-display text-lg font-bold text-[#2B1A14]">Riwayat Status Pesanan</h2>
+            </div>
+        </div>
+        <div class="px-5 sm:px-6 py-5">
+            @if($order->statusHistories->isEmpty())
+                <p class="text-sm text-[#7A6A5D]">Belum ada riwayat perubahan status yang tercatat.</p>
+            @else
+                <div class="space-y-3">
+                    @foreach($order->statusHistories as $history)
+                        <div class="flex items-start gap-3 text-sm">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-[#C9A97A] shrink-0"></span>
+                            <div class="min-w-0">
+                                <p class="text-[#2B1A14]">
+                                    <span class="font-semibold">{{ $history->from_status ? \App\Models\Order::make(['status' => $history->from_status])->statusLabel() : 'Awal' }}</span>
+                                    <span class="text-[#8A7A6A]">&rarr;</span>
+                                    <span class="font-semibold">{{ \App\Models\Order::make(['status' => $history->to_status])->statusLabel() }}</span>
+                                </p>
+                                <p class="text-xs text-[#7A6A5D] mt-0.5">{{ $history->created_at?->format('d M Y, H:i') }}@if($history->user) • oleh {{ $history->user->name }} @endif @if($history->note) • {{ $history->note }} @endif</p>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-[#E7E1D8] shadow-[0_6px_24px_-18px_rgba(62,39,35,0.28)] overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-[#EFE7DC]">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-[#F4EDE4] text-[#6F4E37] flex items-center justify-center font-display font-bold text-sm shrink-0">08</span>
                 <h2 class="font-display text-lg font-bold text-[#2B1A14]">Log Payment Gateway</h2>
             </div>
         </div>

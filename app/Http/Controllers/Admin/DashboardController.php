@@ -7,6 +7,7 @@ use App\Models\Membership;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -14,7 +15,11 @@ class DashboardController extends Controller
     {
         $totalRevenue = (int) Order::where('payment_status', 'paid')->sum('total_amount');
         $totalOrders = Order::count();
-        $pendingOrders = Order::whereIn('status', ['pending_payment', 'processing'])->count();
+        $pendingPaymentOrders = Order::where('status', 'pending_payment')->count();
+        $processingOrders = Order::where('status', 'processing')->count();
+        $shippedOrders = Order::where('status', 'shipped')->count();
+        $completedOrders = Order::where('status', 'completed')->count();
+        $totalCustomers = User::where('role', 'customer')->count();
         $activeMembers = Membership::where('status', 'active')->count();
         $totalProducts = Product::where('is_active', true)->count();
         $totalStockUnits = (int) ProductVariant::where('is_active', true)->sum('stock');
@@ -34,7 +39,11 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'totalRevenue',
             'totalOrders',
-            'pendingOrders',
+            'pendingPaymentOrders',
+            'processingOrders',
+            'shippedOrders',
+            'completedOrders',
+            'totalCustomers',
             'activeMembers',
             'totalProducts',
             'totalStockUnits',
@@ -43,4 +52,3 @@ class DashboardController extends Controller
         ));
     }
 }
-

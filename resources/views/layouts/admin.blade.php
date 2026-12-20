@@ -15,13 +15,13 @@
         {{-- Sidebar --}}
         <aside class="w-full lg:w-64 bg-[#1C1917] text-[#E6ECE8] shrink-0 flex flex-col">
             <div class="p-5 border-b border-[#6F4E37]">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-[#D4B89B] text-[#1C1917] flex items-center justify-center font-display font-bold text-lg">
-                        Z
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] p-1.5 flex items-center justify-center shrink-0 shadow-sm ring-1 ring-[#D4B89B]/40">
+                        <img src="{{ asset('images/logo-zahra.png') }}" alt="Logo Zahra Bursa Kerudung" class="w-full h-full object-contain">
                     </div>
-                    <div>
-                        <p class="font-display font-bold text-white leading-tight">Zahra Admin</p>
-                        <p class="text-[11px] text-[#B7E4C7]">Pengelola Toko Garut</p>
+                    <div class="min-w-0">
+                        <p class="font-display font-bold text-white leading-tight truncate">Zahra Bursa Kerudung</p>
+                        <p class="text-[11px] text-[#DCC9A8] truncate">Panel Pengelola Toko</p>
                     </div>
                 </a>
             </div>

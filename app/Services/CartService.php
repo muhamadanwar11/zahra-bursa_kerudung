@@ -134,13 +134,19 @@ class CartService
 
     /**
      * Calculate cart summary including automatic 10% member discount.
+     * @param array<int> $selectedItemIds When non-null, only these cart item IDs are counted.
      */
-    public function summarize(?Cart $cart, ?User $user = null): array
+    public function summarize(?Cart $cart, ?User $user = null, ?array $selectedItemIds = null): array
     {
         $items = $cart ? $cart->items->filter(fn ($i) => $i->product && $i->variant) : collect();
+        $selectedItems = $items;
+        if (is_array($selectedItemIds)) {
+            $ids = array_map('intval', $selectedItemIds);
+            $selectedItems = $items->filter(fn (CartItem $i) => in_array((int) $i->id, $ids, true));
+        }
 
-        $subtotal = (int) $items->sum(fn (CartItem $item) => $item->product->price * $item->quantity);
-        $totalQuantity = (int) $items->sum('quantity');
+        $subtotal = (int) $selectedItems->sum(fn (CartItem $item) => $item->product->price * $item->quantity);
+        $totalQuantity = (int) $selectedItems->sum('quantity');
 
         $isMember = $user?->hasActiveMembership() ?? false;
         $discountRate = $isMember ? $user->memberDiscountRate() : 0.0;
@@ -149,6 +155,8 @@ class CartService
 
         return [
             'items' => $items,
+            'selected_items' => $selectedItems,
+            'selected_count' => $selectedItems->count(),
             'total_quantity' => $totalQuantity,
             'subtotal' => $subtotal,
             'is_member' => $isMember,

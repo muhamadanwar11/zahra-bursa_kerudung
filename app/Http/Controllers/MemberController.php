@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Membership;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -116,7 +117,7 @@ class MemberController extends Controller
         }
 
         if (($registration['status'] ?? 'pending') === 'pending' && ! empty($registration['expires_at'])) {
-            if (now()->greaterThan(CarbonCarbon::parse($registration['expires_at']))) {
+            if (now()->greaterThan(Carbon::parse($registration['expires_at']))) {
                 $registration['status'] = 'expired';
                 session(['membership_registration' => $registration]);
             }

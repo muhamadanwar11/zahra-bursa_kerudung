@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\OrderStatusHistory;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
@@ -38,7 +40,7 @@ class OrderController extends Controller
 
     public function show(Order $order)
     {
-        $order->load(['user.membership', 'items.product', 'payments', 'latestPayment']);
+        $order->load(['user.membership', 'items.product', 'payments', 'latestPayment', 'statusHistories.user']);
 
         return view('admin.orders.show', compact('order'));
     }
@@ -66,6 +68,7 @@ class OrderController extends Controller
         }
 
         $previousStatus = $order->status;
+        $trackingChanged = ($validated['tracking_number'] ?? $order->tracking_number) !== $order->tracking_number;
 
         $order->update([
             'status' => $validated['status'],
@@ -74,6 +77,23 @@ class OrderController extends Controller
 
         if ($validated['status'] === 'cancelled' && $previousStatus !== 'cancelled') {
             $this->orderService->restoreStockForOrder($order, 'Pesanan dibatalkan oleh Admin');
+        }
+
+        if ($previousStatus !== $validated['status'] || $trackingChanged) {
+            $noteParts = [];
+            if ($previousStatus !== $validated['status']) {
+                $noteParts[] = 'Status diperbarui oleh admin.';
+            }
+            if ($trackingChanged) {
+                $noteParts[] = 'Nomor resi diperbarui.';
+            }
+            OrderStatusHistory::create([
+                'order_id' => $order->id,
+                'user_id' => Auth::id(),
+                'from_status' => $previousStatus,
+                'to_status' => $validated['status'],
+                'note' => implode(' ', $noteParts),
+            ]);
         }
 
         return redirect()->route('admin.orders.show', $order)

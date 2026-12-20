@@ -24,12 +24,23 @@
     .member-espresso .card-espresso *,
     .member-espresso .card-espresso *::before,
     .member-espresso .card-espresso *::after { color:#F8F3EA; }
-    .member-espresso .card-espresso .label-gold,
-    .member-espresso .card-espresso .card-gold { color:#E3D0AE; }
+    .member-espresso .card-espresso .label-gold {
+        color:#E7D2AF;
+        font-size:10px;
+        font-weight:600;
+        letter-spacing:0.18em;
+        text-transform:uppercase;
+        line-height:1.2;
+    }
+    .member-espresso .card-espresso .card-gold { color:#E7D2AF; }
     .member-espresso .card-espresso .value-ivory,
-    .member-espresso .card-espresso .card-ivory { color:#F8F3EA; }
+    .member-espresso .card-espresso .card-ivory { color:#FBF7F1; }
     .member-espresso .card-espresso .card-on-light,
     .member-espresso .card-espresso .card-on-light * { color:#3E2723; }
+    .member-espresso .card-espresso p,
+    .member-espresso .card-espresso span,
+    .member-espresso .card-espresso dt,
+    .member-espresso .card-espresso dd { text-shadow: 0 1px 1px rgba(0,0,0,0.08); }
 
     @media (max-width: 420px) {
         .member-espresso .card-border { inset:10px; }

@@ -9,8 +9,18 @@ class Membership extends Model
 {
     protected $fillable = [
         'user_id',
+        'member_name',
+        'member_phone',
+        'member_email',
+        'member_address',
         'member_code',
         'status',
+        'registration_source',
+        'payment_status',
+        'payment_amount',
+        'payment_method',
+        'payment_date',
+        'processed_by',
         'discount_rate',
         'joined_at',
         'expires_at',
@@ -21,14 +31,21 @@ class Membership extends Model
     {
         return [
             'discount_rate' => 'decimal:2',
+            'payment_amount' => 'integer',
             'joined_at' => 'datetime',
             'expires_at' => 'datetime',
+            'payment_date' => 'datetime',
         ];
     }
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function processor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'processed_by');
     }
 
     public function isActive(): bool
@@ -42,6 +59,36 @@ class Membership extends Model
         }
 
         return true;
+    }
+
+    public function displayName(): string
+    {
+        return $this->user?->name ?? $this->member_name ?? '-';
+    }
+
+    public function displayEmail(): ?string
+    {
+        return $this->user?->email ?? $this->member_email;
+    }
+
+    public function displayPhone(): ?string
+    {
+        return $this->user?->phone ?? $this->member_phone;
+    }
+
+    public function registrationSourceLabel(): string
+    {
+        return $this->registration_source === 'offline' ? 'Offline / Toko' : 'Online';
+    }
+
+    public function paymentStatusLabel(): string
+    {
+        return match ($this->payment_status) {
+            'paid' => 'Lunas',
+            'pending' => 'Menunggu',
+            'failed' => 'Gagal',
+            default => ucfirst((string) $this->payment_status),
+        };
     }
 
     public static function generateCode(): string

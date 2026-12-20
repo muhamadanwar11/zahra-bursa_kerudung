@@ -34,6 +34,38 @@ class CartController extends Controller
             ->with('success', "{$variant->product->name} ({$variant->color_name}) ditambahkan ke keranjang belanja.");
     }
 
+    public function buyNow(Request $request)
+    {
+        $validated = $request->validate([
+            'variant_id' => ['required', 'integer', 'exists:product_variants,id'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:100'],
+        ]);
+
+        $variant = ProductVariant::with('product')->findOrFail($validated['variant_id']);
+
+        if (! $variant->is_active || ! $variant->product || ! $variant->product->is_active) {
+            return back()->with('error', 'Produk atau varian warna ini sedang tidak tersedia.');
+        }
+        if ($variant->stock < 1) {
+            return back()->with('error', "Stok warna {$variant->color_name} sedang habis.");
+        }
+        if ((int) $validated['quantity'] > $variant->stock) {
+            return back()->with('error', "Stok warna {$variant->color_name} hanya tersisa {$variant->stock} pcs.")->withInput();
+        }
+
+        session()->put('buy_now', [
+            'variant_id' => $variant->id,
+            'quantity' => (int) $validated['quantity'],
+        ]);
+
+        if (! Auth::check()) {
+            session(['url.intended' => route('checkout.index')]);
+            return redirect()->route('login')->with('success', 'Silakan masuk terlebih dahulu untuk melanjutkan pembelian.');
+        }
+
+        return redirect()->route('checkout.index');
+    }
+
     public function update(Request $request, CartItem $cartItem)
     {
         $this->authorizeCartItem($cartItem);
@@ -63,4 +95,3 @@ class CartController extends Controller
         }
     }
 }
-

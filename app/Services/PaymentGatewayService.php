@@ -70,9 +70,14 @@ class PaymentGatewayService
             $payment->settled_at = $payment->settled_at ?? now();
             $payment->save();
 
+            $nextStatus = $order->status;
+            if ($order->status === 'pending_payment') {
+                $nextStatus = $order->delivery_method === 'shipping' ? 'awaiting_shipping_fee' : 'processing';
+            }
+
             $order->update([
                 'payment_status' => 'paid',
-                'status' => $order->status === 'pending_payment' ? 'processing' : $order->status,
+                'status' => $nextStatus,
                 'paid_at' => $order->paid_at ?? now(),
             ]);
         } elseif ($normalized === 'pending') {

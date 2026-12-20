@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -14,6 +14,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\UserAddressController;
 use Illuminate\Support\Facades\Route;
 
 // Storefront & Katalog Publik
@@ -34,6 +35,7 @@ Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::prefix('keranjang')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::post('/tambah', [CartController::class, 'add'])->name('add');
+    Route::post('/beli-sekarang', [CartController::class, 'buyNow'])->name('buy-now');
     Route::patch('/item/{cartItem}', [CartController::class, 'update'])->name('update');
     Route::delete('/item/{cartItem}', [CartController::class, 'remove'])->name('remove');
 });
@@ -66,6 +68,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/member-digital/aktivasi', [MemberController::class, 'activate'])->name('member.activate');
     Route::get('/profil-saya', [MemberController::class, 'profile'])->name('member.profile');
     Route::put('/profil', [MemberController::class, 'updateProfile'])->name('member.profile.update');
+
+    // Buku Alamat Pelanggan
+    Route::get('/alamat', [UserAddressController::class, 'index'])->name('addresses.index');
+    Route::get('/alamat/tambah', [UserAddressController::class, 'create'])->name('addresses.create');
+    Route::post('/alamat', [UserAddressController::class, 'store'])->name('addresses.store');
+    Route::get('/alamat/{address}/ubah', [UserAddressController::class, 'edit'])->name('addresses.edit');
+    Route::put('/alamat/{address}', [UserAddressController::class, 'update'])->name('addresses.update');
+    Route::delete('/alamat/{address}', [UserAddressController::class, 'destroy'])->name('addresses.destroy');
+    Route::post('/alamat/{address}/utama', [UserAddressController::class, 'makeDefault'])->name('addresses.make-default');
 });
 
 // Verifikasi kartu member (QR) - publik, read-only
@@ -93,7 +104,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::patch('/pesanan/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.update-status');
 
     Route::get('/member', [AdminMemberController::class, 'index'])->name('members.index');
-    Route::post('/member/{user}/toggle', [AdminMemberController::class, 'toggle'])->name('members.toggle');
+    Route::get('/member/tambah', [AdminMemberController::class, 'create'])->name('members.create');
+    Route::post('/member', [AdminMemberController::class, 'store'])->name('members.store');
+    Route::get('/member/{membership}', [AdminMemberController::class, 'show'])->name('members.show');
+    Route::put('/member/{membership}', [AdminMemberController::class, 'update'])->name('members.update');
+    Route::post('/member/{membership}/toggle', [AdminMemberController::class, 'toggle'])->name('members.toggle');
+    Route::post('/member/{membership}/hubungkan-akun', [AdminMemberController::class, 'linkUser'])->name('members.link-user');
+    Route::post('/member/{membership}/lepas-akun', [AdminMemberController::class, 'unlinkUser'])->name('members.unlink-user');
 
     Route::get('/laporan', [AdminReportController::class, 'index'])->name('reports.index');
 });
+
+
